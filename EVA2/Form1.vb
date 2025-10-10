@@ -124,4 +124,97 @@ Public Class Form1
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles btnGuardar.Click
 
     End Sub
+
+    Private Sub Label6_Click(sender As Object, e As EventArgs) Handles Label6.Click
+
+    End Sub
+
+    Private Sub btnEliminar_Click(sender As Object, e As EventArgs) Handles btnEliminar.Click
+        If txtRut.Text.Trim() = "" Then
+            MessageBox.Show("Debe ingresar un RUT para eliminar.")
+            Exit Sub
+        End If
+
+        ' Confirmar eliminación
+        Dim result As DialogResult = MessageBox.Show("¿Está seguro que desea eliminar este usuario?", "Confirmar Eliminación", MessageBoxButtons.YesNo)
+        If result = DialogResult.Yes Then
+            Using conn As New MySqlConnection(connectionString)
+                Dim query As String = "DELETE FROM personas WHERE RUT = @RUT"
+                Dim cmd As New MySqlCommand(query, conn)
+                cmd.Parameters.AddWithValue("@RUT", txtRut.Text.Trim())
+
+                Try
+                    conn.Open()
+                    cmd.ExecuteNonQuery()
+                    MessageBox.Show("Registro eliminado exitosamente.")
+                    LimpiarFormulario()
+                Catch ex As Exception
+                    MessageBox.Show("Error al eliminar: " & ex.Message)
+                End Try
+            End Using
+        End If
+    End Sub
+
+    Private Sub btnActualizar_Click(sender As Object, e As EventArgs) Handles btnActualizar.Click
+        If txtRut.Text.Trim() = "" Then
+            MessageBox.Show("Debe ingresar un RUT para actualizar.")
+            Exit Sub
+        End If
+
+        If Not ValidarCampos() Then Exit Sub
+
+        Dim sexo As String = If(rbMasculino.Checked, "Masculino",
+                              If(rbFemenino.Checked, "Femenino", "No especifica"))
+
+        Using conn As New MySqlConnection(connectionString)
+            Dim query As String = "UPDATE personas SET Nombre = @Nombre, Apellido = @Apellido, Sexo = @Sexo, " &
+                                  "Comuna = @Comuna, Ciudad = @Ciudad, Observacion = @Observacion " &
+                                  "WHERE RUT = @RUT"
+            Dim cmd As New MySqlCommand(query, conn)
+            cmd.Parameters.AddWithValue("@RUT", txtRut.Text.Trim())
+            cmd.Parameters.AddWithValue("@Nombre", txtNombre.Text.Trim())
+            cmd.Parameters.AddWithValue("@Apellido", txtApellido.Text.Trim())
+            cmd.Parameters.AddWithValue("@Sexo", sexo)
+            cmd.Parameters.AddWithValue("@Comuna", cbComuna.Text)
+            cmd.Parameters.AddWithValue("@Ciudad", txtCiudad.Text.Trim())
+            cmd.Parameters.AddWithValue("@Observacion", txtObservacion.Text.Trim())
+
+            Try
+                conn.Open()
+                cmd.ExecuteNonQuery()
+                MessageBox.Show("Registro actualizado exitosamente.")
+                LimpiarFormulario()
+            Catch ex As Exception
+                MessageBox.Show("Error al actualizar: " & ex.Message)
+            End Try
+        End Using
+    End Sub
+
+    Private Sub btnVerDatos_Click(sender As Object, e As EventArgs) Handles btnVerDatos.Click
+        Using conn As New MySqlConnection(connectionString)
+            Dim query As String = "SELECT RUT, Nombre, Apellido FROM personas"
+            Dim cmd As New MySqlCommand(query, conn)
+
+            Try
+                conn.Open()
+                Dim reader As MySqlDataReader = cmd.ExecuteReader()
+
+                Dim usuarios As New List(Of String)
+                While reader.Read()
+                    Dim rut As String = reader("RUT").ToString()
+                    Dim nombre As String = reader("Nombre").ToString()
+                    Dim apellido As String = reader("Apellido").ToString()
+                    usuarios.Add($"RUT: {rut} | Nombre: {nombre} | Apellido: {apellido}")
+                End While
+
+                If usuarios.Count > 0 Then
+                    MessageBox.Show(String.Join(Environment.NewLine, usuarios), "Usuarios Registrados")
+                Else
+                    MessageBox.Show("No hay usuarios registrados.")
+                End If
+            Catch ex As Exception
+                MessageBox.Show("Error al recuperar los datos: " & ex.Message)
+            End Try
+        End Using
+    End Sub
 End Class

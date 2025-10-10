@@ -41,13 +41,16 @@ Partial Class Form1
         cbComuna = New ComboBox()
         btnBuscar = New Button()
         btnGuardar = New Button()
+        btnEliminar = New Button()
+        btnActualizar = New Button()
+        btnVerDatos = New Button()
         Panel1.SuspendLayout()
         SuspendLayout()
         ' 
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Location = New Point(37, 34)
+        Label1.Location = New Point(37, 9)
         Label1.Name = "Label1"
         Label1.Size = New Size(28, 15)
         Label1.TabIndex = 0
@@ -56,7 +59,7 @@ Partial Class Form1
         ' Label2
         ' 
         Label2.AutoSize = True
-        Label2.Location = New Point(37, 66)
+        Label2.Location = New Point(71, 58)
         Label2.Name = "Label2"
         Label2.Size = New Size(59, 15)
         Label2.TabIndex = 1
@@ -65,7 +68,7 @@ Partial Class Form1
         ' Label3
         ' 
         Label3.AutoSize = True
-        Label3.Location = New Point(37, 102)
+        Label3.Location = New Point(71, 90)
         Label3.Name = "Label3"
         Label3.Size = New Size(59, 15)
         Label3.TabIndex = 2
@@ -83,7 +86,7 @@ Partial Class Form1
         ' Label5
         ' 
         Label5.AutoSize = True
-        Label5.Location = New Point(24, 302)
+        Label5.Location = New Point(24, 251)
         Label5.Name = "Label5"
         Label5.Size = New Size(56, 15)
         Label5.TabIndex = 4
@@ -95,9 +98,9 @@ Partial Class Form1
         Panel1.Controls.Add(rbFemenino)
         Panel1.Controls.Add(rbMasculino)
         Panel1.Controls.Add(Label4)
-        Panel1.Location = New Point(11, 146)
+        Panel1.Location = New Point(12, 119)
         Panel1.Name = "Panel1"
-        Panel1.Size = New Size(478, 139)
+        Panel1.Size = New Size(383, 118)
         Panel1.TabIndex = 5
         ' 
         ' NoEspecifica
@@ -135,35 +138,35 @@ Partial Class Form1
         ' 
         ' txtRut
         ' 
-        txtRut.Location = New Point(160, 34)
+        txtRut.Location = New Point(71, 9)
         txtRut.Name = "txtRut"
-        txtRut.Size = New Size(209, 23)
+        txtRut.Size = New Size(122, 23)
         txtRut.TabIndex = 6
         ' 
         ' txtNombre
         ' 
-        txtNombre.Location = New Point(160, 66)
+        txtNombre.Location = New Point(136, 58)
         txtNombre.Name = "txtNombre"
         txtNombre.Size = New Size(209, 23)
         txtNombre.TabIndex = 7
         ' 
         ' txtApellido
         ' 
-        txtApellido.Location = New Point(160, 102)
+        txtApellido.Location = New Point(136, 90)
         txtApellido.Name = "txtApellido"
         txtApellido.Size = New Size(209, 23)
         txtApellido.TabIndex = 8
         ' 
         ' txtCiudad
         ' 
-        txtCiudad.Location = New Point(160, 374)
+        txtCiudad.Location = New Point(136, 297)
         txtCiudad.Name = "txtCiudad"
         txtCiudad.Size = New Size(209, 23)
         txtCiudad.TabIndex = 9
         ' 
         ' txtObservacion
         ' 
-        txtObservacion.Location = New Point(160, 450)
+        txtObservacion.Location = New Point(136, 342)
         txtObservacion.Name = "txtObservacion"
         txtObservacion.Size = New Size(209, 23)
         txtObservacion.TabIndex = 10
@@ -171,16 +174,16 @@ Partial Class Form1
         ' Label6
         ' 
         Label6.AutoSize = True
-        Label6.Location = New Point(24, 382)
+        Label6.Location = New Point(35, 305)
         Label6.Name = "Label6"
-        Label6.Size = New Size(45, 15)
+        Label6.Size = New Size(48, 15)
         Label6.TabIndex = 11
-        Label6.Text = "Ciudad"
+        Label6.Text = "Ciudad:"
         ' 
         ' Label7
         ' 
         Label7.AutoSize = True
-        Label7.Location = New Point(24, 458)
+        Label7.Location = New Point(12, 342)
         Label7.Name = "Label7"
         Label7.Size = New Size(73, 15)
         Label7.TabIndex = 12
@@ -189,14 +192,14 @@ Partial Class Form1
         ' cbComuna
         ' 
         cbComuna.FormattingEnabled = True
-        cbComuna.Location = New Point(160, 302)
+        cbComuna.Location = New Point(136, 251)
         cbComuna.Name = "cbComuna"
         cbComuna.Size = New Size(209, 23)
         cbComuna.TabIndex = 13
         ' 
         ' btnBuscar
         ' 
-        btnBuscar.Location = New Point(398, 30)
+        btnBuscar.Location = New Point(199, 9)
         btnBuscar.Name = "btnBuscar"
         btnBuscar.Size = New Size(75, 23)
         btnBuscar.TabIndex = 14
@@ -205,18 +208,48 @@ Partial Class Form1
         ' 
         ' btnGuardar
         ' 
-        btnGuardar.Location = New Point(252, 537)
+        btnGuardar.Location = New Point(24, 394)
         btnGuardar.Name = "btnGuardar"
-        btnGuardar.Size = New Size(75, 23)
+        btnGuardar.Size = New Size(101, 30)
         btnGuardar.TabIndex = 15
         btnGuardar.Text = "GuardarSQL"
         btnGuardar.UseVisualStyleBackColor = True
         ' 
+        ' btnEliminar
+        ' 
+        btnEliminar.Location = New Point(250, 398)
+        btnEliminar.Name = "btnEliminar"
+        btnEliminar.Size = New Size(95, 26)
+        btnEliminar.TabIndex = 16
+        btnEliminar.Text = "EliminarSQL"
+        btnEliminar.UseVisualStyleBackColor = True
+        ' 
+        ' btnActualizar
+        ' 
+        btnActualizar.Location = New Point(24, 470)
+        btnActualizar.Name = "btnActualizar"
+        btnActualizar.Size = New Size(101, 30)
+        btnActualizar.TabIndex = 17
+        btnActualizar.Text = "ActualizarSQL"
+        btnActualizar.UseVisualStyleBackColor = True
+        ' 
+        ' btnVerDatos
+        ' 
+        btnVerDatos.Location = New Point(250, 470)
+        btnVerDatos.Name = "btnVerDatos"
+        btnVerDatos.Size = New Size(85, 30)
+        btnVerDatos.TabIndex = 18
+        btnVerDatos.Text = "Ver DatosSQL"
+        btnVerDatos.UseVisualStyleBackColor = True
+        ' 
         ' Form1
         ' 
-        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(520, 583)
+        ClientSize = New Size(451, 588)
+        Controls.Add(btnVerDatos)
+        Controls.Add(btnActualizar)
+        Controls.Add(btnEliminar)
         Controls.Add(btnGuardar)
         Controls.Add(btnBuscar)
         Controls.Add(cbComuna)
@@ -259,5 +292,8 @@ Partial Class Form1
     Friend WithEvents cbComuna As ComboBox
     Friend WithEvents btnBuscar As Button
     Friend WithEvents btnGuardar As Button
+    Friend WithEvents btnEliminar As Button
+    Friend WithEvents btnActualizar As Button
+    Friend WithEvents btnVerDatos As Button
 
 End Class
